@@ -30,10 +30,18 @@ class FragmentA : Fragment() {
         binding.songText.text = requireArguments().getString(SONG_NAME_KEY) // через аргументы
             .plus(other = " | Parent") // Функция plus чисто информативная, чтобы не запутаться где какой у нас фрагмент на экране
 
-        // Добавляем первый вложенный фрагмент
-        childFragmentManager.beginTransaction()
-            .add(R.id.fragment_child_container, NestedFragmentA())
-            .commit()
+        // Таким образом происходит установка адаптера нашему ViewPager
+        val adapter = PagerAdapter(hostFragment = this)
+        binding.pager.adapter = adapter
+
+//        // Добавляем первый вложенный фрагмент
+//        childFragmentManager.beginTransaction()
+//            .add(R.id.fragment_child_container, NestedFragmentA())
+//            .commit()
+    }
+
+    fun navigateTo(page: Int) {
+        binding.pager.currentItem = page
     }
 
     override fun onDestroyView() {

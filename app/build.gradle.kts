@@ -7,7 +7,7 @@ android {
     namespace = "com.example.sp18nestedfragment"
     compileSdk = 36
     buildFeatures {
-        viewBinding = true
+        viewBinding = true // binding
     }
 
     defaultConfig {
@@ -48,5 +48,6 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
-    implementation("androidx.fragment:fragment-ktx:1.8.4")
+    implementation("androidx.fragment:fragment-ktx:1.8.4") // fragments
+    implementation("androidx.viewpager2:viewpager2:1.0.0") // viewpager2
 }

@@ -9,7 +9,7 @@ import androidx.core.view.WindowInsetsCompat
 // Главная активити, к которой будут привязаны наши фрагменты
 class MainActivity : AppCompatActivity(), SongNameProvider { // используем интерфейс
 
-    override fun getSongName(): String = "Ягода малинка" // переиспользуем метод интерфейса и сразу присваиваем ему название песни
+    override fun getSongName(): String = "Ягода малинка, ооо" // переиспользуем метод интерфейса и сразу присваиваем ему название песни
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

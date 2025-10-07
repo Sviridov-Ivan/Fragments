@@ -38,12 +38,16 @@ class NestedFragmentA : Fragment() {
          * При нажатии на кнопку заменяем фрагмент, который находится внутри контейнера
          * "fragment_child_container", на новый
          */
+//        binding.button.setOnClickListener {
+//
+//            parentFragmentManager.commit {
+//                replace(R.id.fragment_child_container, NestedFragmentB())
+//                addToBackStack(null) // добавление в BackStack
+//            }
+//        }
+        // Заставляем наш ViewPager переключиться на следующую страницу
         binding.button.setOnClickListener {
-
-            parentFragmentManager.commit {
-                replace(R.id.fragment_child_container, NestedFragmentB())
-                addToBackStack(null) // добавление в BackStack
-            }
+            (parentFragment as? SelectPage)?.navigateTo(page = 1)
         }
     }
 }

@@ -40,10 +40,14 @@ class NestedFragmentB : Fragment() {
          * Тут также при нажатии на кнопку заменяем фрагмент из "fragment_child_container" на
          * другой.
          */
+//        binding.button.setOnClickListener {
+//            parentFragmentManager.commit {
+//                replace(R.id.fragment_child_container, NestedFragmentA())
+//            }
+//        }
+        // Заставляем наш ViewPager переключиться на следующую страницу
         binding.button.setOnClickListener {
-            parentFragmentManager.commit {
-                replace(R.id.fragment_child_container, NestedFragmentA())
-            }
+            (parentFragment as? SelectPage)?.navigateTo(page = 1)
         }
     }
 }
